@@ -12,7 +12,7 @@ import {
 } from '@/lib/firebase/dateAlbum'
 import styles from './DateAlbum.module.css'
 
-type Filter = 'all' | 'upcoming' | 'pending' | 'completed'
+type Filter = 'all' | 'upcoming' | 'pending' | 'completed' | 'book-pending'
 
 interface PlanDraft extends DatePlan {
   lived: boolean
@@ -141,10 +141,13 @@ export default function DateAlbum() {
 
     return dateIdeas.filter((idea) => {
       const ideaTitle = getIdeaTitle(idea, customTitles)
+      const isCompleted = completed[idea.id]
+      const plan = plans[idea.id]
       const matchesFilter = filter === 'all'
-        || (filter === 'completed' && completed[idea.id])
-        || (filter === 'pending' && !completed[idea.id])
-        || (filter === 'upcoming' && Boolean(plans[idea.id]) && !completed[idea.id])
+        || (filter === 'completed' && isCompleted)
+        || (filter === 'pending' && !isCompleted)
+        || (filter === 'upcoming' && Boolean(plan) && !isCompleted)
+        || (filter === 'book-pending' && isCompleted && !plan?.bookCompleted && Boolean(ideaTitle))
       const matchesSearch = !normalizedSearch
         || ideaTitle.toLocaleLowerCase('es').includes(normalizedSearch)
 
@@ -358,7 +361,8 @@ export default function DateAlbum() {
             ['all', 'Todas'],
             ['upcoming', 'Próximas'],
             ['pending', 'Pendientes'],
-            ['completed', 'Vividas']
+            ['completed', 'Vividas'],
+            ['book-pending', 'Falta en el libro']
           ] as const).map(([value, label]) => (
             <button
               key={value}
@@ -465,11 +469,9 @@ export default function DateAlbum() {
                   >
                     {isCompleted ? 'Realizada' : plan?.status === 'confirmed' ? 'Confirmada' : 'Tentativa'}
                   </span>
-                  {plan && (
-                    <span className={plan.bookCompleted ? styles.metaBookReady : styles.metaBookPending}>
-                      {plan.bookCompleted ? 'Libro listo ✓' : 'Falta libro físico'}
-                    </span>
-                  )}
+                  <span className={plan?.bookCompleted ? styles.metaBookReady : styles.metaBookPending}>
+                    {plan?.bookCompleted ? 'Libro listo ✓' : 'Falta libro físico'}
+                  </span>
                 </div>
               )}
             </article>

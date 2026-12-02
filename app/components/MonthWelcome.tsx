@@ -4,19 +4,56 @@ import { useEffect, useId, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { MonthAnnouncement } from '@/lib/content'
+import { doc, runTransaction } from 'firebase/firestore'
+import { albumId, firestore } from '@/lib/firebase/client'
+import { useAlbumAuth } from './AuthGate'
 import styles from './MonthWelcome.module.css'
+
+const bogotaDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit'
+})
+
+async function claimDailyWelcome(uid: string, slug: string) {
+  const ref = doc(firestore, 'albums', albumId, 'memories', `letter-view_${slug}_${uid}`)
+  const today = Date.parse(bogotaDate.format(new Date()) + 'T00:00:00Z') / 86400000
+
+  return runTransaction(firestore, async transaction => {
+    const record = (await transaction.get(ref)).data()
+    const firstDay = record?.firstDay ?? today
+    if (today < firstDay || today >= firstDay + 7 || record?.lastDay === today) return false
+    transaction.set(ref, { firstDay, lastDay: today })
+    return true
+  })
+}
 
 export default function MonthWelcome({ announcement }: { announcement: MonthAnnouncement }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const pathname = usePathname()
 
-  // AuthGate mounts this welcome after access is verified. Client navigation keeps it mounted.
+  const { user } = useAlbumAuth()
+  const uid = user?.uid
+  const slug = announcement.monthSlug
+
   useEffect(() => {
+    if (!uid) return
+    let active = true
     const dialog = dialogRef.current
-    dialog?.showModal()
-    return () => dialog?.close()
-  }, [])
+    // Defer the claim until React has finished mounting the authenticated view.
+    queueMicrotask(async () => {
+      if (!active) return
+      try {
+        const show = await claimDailyWelcome(uid, slug)
+        if (active && show && !dialog?.open) dialog?.showModal()
+      } catch {
+        // The invitation can still open the letter when Firestore is unavailable.
+      }
+    })
+    return () => {
+      active = false
+      dialog?.close()
+    }
+  }, [uid, slug])
 
   const closeWelcome = () => dialogRef.current?.close()
 
@@ -30,7 +67,7 @@ export default function MonthWelcome({ announcement }: { announcement: MonthAnno
           aria-haspopup="dialog"
         >
           <span aria-hidden="true">♡</span>
-          <span>{announcement.title}<small>Nuestro nuevo capítulo ya está disponible</small></span>
+          <span>{announcement.title}<small>Leer la carta de este mes</small></span>
           <span aria-hidden="true">↗</span>
         </button>
       )}

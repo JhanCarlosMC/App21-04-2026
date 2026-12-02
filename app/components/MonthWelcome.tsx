@@ -42,7 +42,7 @@ export default function MonthWelcome({ announcement }: { announcement: MonthAnno
       >
         <div className={styles.toolbar}>
           <span>Una cartita para ti</span>
-          <button type="button" autoFocus onClick={closeWelcome} aria-label="Cerrar mensaje de nuestro séptimo mes">
+          <button type="button" autoFocus onClick={closeWelcome} aria-label="Cerrar la carta">
             <span aria-hidden="true">×</span>
           </button>
         </div>

@@ -3,15 +3,15 @@
   "heroTitle": "Nuestro Álbum de Amor",
   "heroSubtitle": "Contigo, cada instante se vuelve recuerdo y cada recuerdo, una razón más para amarte.",
   "announcement": {
-    "monthSlug": "septimo-mes",
+    "monthSlug": "octavo-mes",
     "eyebrow": "Un nuevo capítulo de nosotros",
-    "title": "Siete meses contigo, mi amor",
+    "title": "Ocho meses contigo, mi amor",
     "paragraphs": [
-      "Felices siete meses, mi amor. Gracias por cada abrazo, cada sonrisa y por hacer tan bonita nuestra historia. Contigo, hasta los días más sencillos se vuelven recuerdos que quiero guardar para siempre.",
-      "Ya está lista la página de nuestro séptimo mes, con nuestras fotos, videos y todos esos momentos que tanto significan para mí. Ven a revivirlos conmigo y vuelve siempre que quieras recordar lo bonito que es ser nosotros. Este pedacito de nuestra historia se queda aquí para ti."
+      "Mi amor, cuando pienso en Cali, me acuerdo de nosotros dos mirando la ciudad desde arriba. Me encantó conocerla contigo, parar a tomarnos fotos y sentarnos a comer después de tanto paseo. Volvería solo por compartir otro plato contigo y preguntarte qué fue lo que más te gustó del día.",
+      "Me encanta ver nuestras fotos de la fiesta. Gracias, mi amor, por ese maquillaje tan hermoso que nos hiciste. ¡Con nuestros disfraces quedamos súper bien! Qué rico fue disfrazarnos juntos y lo bien que la pasamos esa noche. Gracias por estos ocho meses, por darme de tu plato, por agarrarme la mano y por quererme así. Yo quiero seguir haciendo lo mismo por ti, todos los días."
     ],
-    "closing": "Te amo. Por este mes y por todos los que nos faltan. ♡",
-    "buttonLabel": "Ver nuestro séptimo mes"
+    "closing": "Felices ocho meses, mi amor. Te amo siempre. ♡",
+    "buttonLabel": "Ver nuestro octavo mes"
   },
   "messages": [
     "En estos dos meses, me has enseñado que el amor verdadero no se mide en tiempo, sino en la cantidad de momentos que nos hacen sonreír.",
@@ -93,6 +93,16 @@
       "month": "septimo-mes",
       "file": "0.Carrucel2.webp",
       "caption": "Una noche de besos y detalles para seguir celebrando lo nuestro 🌙💐"
+    },
+    {
+      "month": "octavo-mes",
+      "file": "2-carrusel.webp",
+      "caption": "Un beso bajo las luces de la noche 💙"
+    },
+    {
+      "month": "octavo-mes",
+      "file": "2-carrusel2.webp",
+      "caption": "Con nuestros disfraces y ese maquillaje tan lindo que nos hiciste 💀💕"
     }
   ]
 }

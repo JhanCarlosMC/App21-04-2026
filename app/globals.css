@@ -93,6 +93,8 @@ body {
     scrollbar-width: none;
 }
 
+.month-picker { display: none; }
+
 .month-nav::-webkit-scrollbar { display: none; }
 
 .month-nav a {
@@ -1366,4 +1368,32 @@ footer .signature {
   text-align: center;
   margin-bottom: 20px;
   text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
+}
+
+
+@media (max-width: 480px) {
+    .month-nav {
+        align-items: center;
+    }
+
+    .month-nav .month-number {
+        display: none;
+    }
+
+    .month-nav a {
+        width: 44px;
+        height: 44px;
+    }
+
+    .month-picker {
+        display: block;
+        min-height: 44px;
+        max-width: 46vw;
+        padding: 0 8px;
+        color: var(--color-terracotta);
+        background: transparent;
+        border: 0;
+        font: inherit;
+        font-weight: 700;
+    }
 }

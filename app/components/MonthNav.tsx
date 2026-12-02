@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import MonthPicker from './MonthPicker'
 import { getAllMonths } from '@/lib/content'
 
 export default function MonthNav() {
@@ -17,9 +18,11 @@ export default function MonthNav() {
         </svg>
       </Link>
       <span className="month-nav-divider" aria-hidden="true" />
+      <MonthPicker months={meses.map(({ slug, title }) => ({ slug, title }))} />
       {meses.map((mes, index) => (
         <Link
           key={mes.slug}
+          className="month-number"
           href={`/meses/${mes.slug}`}
           aria-label={`Ir al ${mes.title}`}
         >

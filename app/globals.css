@@ -2,7 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('/fonts/playfair-display-latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('/fonts/playfair-display-italic-latin.woff2') format('woff2');
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Source Sans 3';
+    src: url('/fonts/source-sans-3-latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 300 600;
+    font-display: swap;
+}
+
 :root {
+    --font-playfair: 'Playfair Display';
+    --font-source-sans: 'Source Sans 3';
     --color-terracotta: #C15648;
     --color-gold: #D4856C;
     --color-cream: #FFF0F5;
